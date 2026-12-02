@@ -19,7 +19,7 @@ local cv = CreateConVar(
 )
 
 -- Меняется при каждом запуске сервера, поэтому игрок получит свежий HTML
--- после рестарта. CSS, JS, шрифты и фото версионируются при сборке сайта.
+-- после рестарта. CSS, JS и шрифты версионируются при сборке сайта.
 local CACHE_VERSION = tostring(os.time())
 
 local function ApplyLoadingURL()

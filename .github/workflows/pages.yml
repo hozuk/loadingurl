@@ -28,7 +28,7 @@ jobs:
           cp -R index.html css js assets _site/
           touch _site/.nojekyll
 
-      # Версия в ссылках на css, js, шрифты и фото: после пуша клиент скачает
+      # Версия в ссылках на css, js и шрифты: после пуша клиент скачает
       # новые файлы, даже если старый HTML ещё лежит в кэше.
       - name: Stamp asset versions
         env:

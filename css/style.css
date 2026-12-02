@@ -1,6 +1,6 @@
 /* ==========================================================================
    RED NIGHT | SCP RP — экран загрузки Garry's Mod
-   Слои: фото-фон → цветокоррекция → сканлайны → зерно → виньетка → частицы
+   Слои: цветокоррекция → сканлайны → зерно → виньетка → частицы
    ========================================================================== */
 
 *,
@@ -32,29 +32,6 @@ body {
 }
 
 /* ---------------------------------------------------------------- ФОН ---- */
-
-.bg { position: absolute; inset: 0; z-index: 0; }
-
-.bg-img {
-  position: absolute;
-  inset: -5%;
-  background-size: cover;
-  background-position: center;
-  opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 2.6s ease;
-  will-change: opacity, transform;
-}
-
-.bg-img.is-on {
-  opacity: 1;
-  animation: kenburns 22s ease-in-out infinite alternate;
-}
-
-@keyframes kenburns {
-  from { transform: scale(1.02) translate3d(0, 0, 0); }
-  to   { transform: scale(1.13) translate3d(-1%, -1.4%, 0); }
-}
 
 .bg-grade {
   position: absolute;

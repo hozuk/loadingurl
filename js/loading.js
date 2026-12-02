@@ -10,7 +10,6 @@
 
   var stage = document.getElementById('stage');
   var els = {
-    bg: document.getElementById('bg'),
     conn: document.getElementById('conn'),
     clock: document.getElementById('clock'),
     pct: document.getElementById('pct'),
@@ -52,44 +51,6 @@
   }
   tickClock();
   setInterval(tickClock, 1000);
-
-  /* -------------------------------------------------------- ФОТО-СЛАЙДЫ -- */
-
-  var slides = els.bg ? els.bg.getElementsByTagName('div') : [];
-  var slideIndex = 0;
-
-  function nextSlide() {
-    if (!slides.length) return;
-    slides[slideIndex].className = 'bg-img';
-    slideIndex = (slideIndex + 1) % slides.length;
-    slides[slideIndex].className = 'bg-img is-on';
-  }
-
-  if (slides.length > 1) setInterval(nextSlide, 7200);
-
-  /* ------------------------------------------------------- ПАРАЛЛАКС МЫШИ */
-
-  var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-
-  function onMove(e) {
-    var w = window.innerWidth || 1;
-    var h = window.innerHeight || 1;
-    mouse.tx = ((e.clientX / w) - 0.5) * 2;
-    mouse.ty = ((e.clientY / h) - 0.5) * 2;
-  }
-
-  function parallax() {
-    mouse.x += (mouse.tx - mouse.x) * 0.06;
-    mouse.y += (mouse.ty - mouse.y) * 0.06;
-    if (els.bg) {
-      els.bg.style.transform = 'translate3d(' + (mouse.x * -1.1).toFixed(2) + '%, ' +
-                                             (mouse.y * -0.8).toFixed(2) + '%, 0)';
-    }
-    requestAnimationFrame(parallax);
-  }
-
-  document.addEventListener('mousemove', onMove, false);
-  if (window.requestAnimationFrame) parallax();
 
   /* --------------------------------------------------------------- УГЛИ -- */
 
